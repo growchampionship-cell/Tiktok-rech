@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok Coin Recharge</title>
+    <style>
+        body {
+            background-color: #F8F8F8;
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        /* --- THE COIN BALANCE BOX --- */
+        .balance-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .label {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .balance-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Exact TikTok Coin Icon */
+        .coin-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #FFD700;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 22px;
+            color: white;
+            box-shadow: inset 0 -3px 0 rgba(0,0,0,0.1);
+        }
+
+        .balance-number {
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        /* --- THE RECHARGE GRID --- */
+        .recharge-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .recharge-label {
+            color: #86878B;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .item {
+            border: 1px solid #EBEBEB;
+            border-radius: 4px;
+            padding: 15px 0;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        /* The pink border from your image */
+        .item.active {
+            border-color: #FE2C55;
+            background-color: #FFF0F3;
+        }
+
+        .item-coins {
+            font-weight: 700;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .item-price {
+            color: #86878B;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        /* --- SEND SECTION --- */
+        .send-box {
+            margin-top: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #EBEBEB;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        .btn-send {
+            background-color: #FE2C55;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            font-weight: 700;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="balance-card">
+        <span class="label">Coin balance</span>
+        <div class="balance-row">
+            <div class="coin-icon">d</div> <div class="balance-number" id="bal">42,472,976</div>
+        </div>
+    </div>
+
+    <div class="recharge-card">
+        <div class="recharge-label">Recharge</div>
+        <div class="grid">
+            <div class="item active" onclick="updateInput(20)">
+                <div class="item-coins">🪙 20</div>
+                <div class="item-price">£0.29</div>
+            </div>
+            <div class="item" onclick="updateInput(65)">
+                <div class="item-coins">🪙 65</div>
+                <div class="item-price">£0.89</div>
+            </div>
+            <div class="item" onclick="updateInput(330)">
+                <div class="item-coins">🪙 330</div>
+                <div class="item-price">£4.49</div>
+            </div>
+            </div>
+
+        <div class="send-box">
+            <input type="text" id="user" placeholder="Enter username to send to">
+            <input type="number" id="amt" placeholder="Amount to send">
+            <button class="btn-send" onclick="sendProcess()">Send</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function updateInput(val) {
+        document.getElementById('amt').value = val;
+    }
+
+    function sendProcess() {
+        const u = document.getElementById('user').value;
+        const a = document.getElementById('amt').value;
+        if(!u || !a) return alert("Fill in details");
+
+        // The 2-second logic
+        alert("Processing transaction to " + u + "...");
+        
+        setTimeout(() => {
+            let current = 42472976;
+            document.getElementById('bal').innerText = (current - a).toLocaleString();
+            alert("Successful! Coins sent.");
+        }, 2000);
+    }
+</script>
+
+</body>
+</html>
